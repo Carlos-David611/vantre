@@ -1,0 +1,202 @@
+/* =========================================================
+   I NOSTRI CLIENTI — galleria curva (components/Clients.jsx)
+   Usa le variabili di app/globals.css: --ink --cream --red --soft --line --mute --tap
+   ========================================================= */
+
+/* ---------- sezione ---------- */
+.clients {
+  background: #fff;
+  padding: 0 0 64px; /* spazio sotto la sezione */
+  text-align: center;
+}
+.clients .sec-title {
+  color: var(--ink);
+  padding-top: 24px;
+  padding-bottom: 0; /* il carosello parte subito sotto il sottotitolo */
+}
+.clients .sec-title p {
+  color: var(--mute);
+}
+.clients .note {
+  margin-top: 12px; /* distanza pulsanti → nota */
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--mute);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* ---------- galleria ----------
+   I loghi scorrono su una "parete" curva: la profondità (rotazione, distanza,
+   sfumatura ai lati) è calcolata in Clients.jsx. Curvatura: RADIUS in Clients.jsx */
+.cgal {
+  --gap: 48px; /* spazio minimo tra due loghi: Clients.jsx lo usa per non farli sovrapporre */
+  --card-w: clamp(220px, 21vw, 360px); /* spazio occupato da ogni logo sulla curva */
+  --bg: #fff; /* colore dei "fori" nei loghi: uguale allo sfondo della sezione */
+  position: relative;
+  height: clamp(150px, 13vw, 210px);
+  margin: 40px 0 0; /* distanza sottotitolo → carosello */
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cgal.dragging {
+  cursor: grabbing;
+}
+
+/* ---------- pannelli in vetro ai lati ----------
+   Stanno sopra la galleria: i loghi ci passano sotto e vengono sfocati (backdrop-filter).
+   La loro larghezza decide anche la curva: Clients.jsx calcola il raggio
+   in modo che i loghi spariscano al centro dei pannelli. */
+.cgal-wrap {
+  position: relative;
+  --glass-w: clamp(60px, 8vw, 140px); /* larghezza dei pannelli */
+}
+.cglass {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: var(--glass-w);
+  z-index: 2;
+  pointer-events: none;
+  /* vetro: quasi trasparente, sfoca quello che passa sotto */
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(3px) saturate(180%) brightness(1.04);
+  /* bordo sottile + luce sul filo superiore: sul fondo bianco disegnano il pannello */
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 18px rgba(255, 255, 255, 0.35),
+    0 12px 30px -16px rgba(0, 0, 0, 0.14);
+}
+.cglass.l {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+}
+.cglass.r {
+  right: 0;
+  border-right: 0;
+  border-radius: 18px 0 0 18px;
+}
+/* riflesso diagonale che fa leggere il pannello come vetro */
+.cglass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.18) 100%);
+}
+
+/* ---------- logo + nome ---------- */
+.ccard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--card-w);
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  color: #111;
+}
+.ccard-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: clamp(30px, 3.2vw, 58px); /* grandezza di loghi e nomi */
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ccard-logo {
+  display: flex;
+}
+.ccard-logo svg {
+  height: 0.95em;
+  width: auto;
+}
+.ccard-name {
+  display: flex;
+  align-items: flex-start;
+}
+.ccard-name sup {
+  font-size: 0.3em;
+  font-weight: 600;
+  margin-left: 2px;
+  margin-top: 0.15em;
+}
+
+/* ---------- controlli: precedente / pausa / successivo ---------- */
+.cctrl {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  margin-top: 36px; /* distanza carosello → pulsanti */
+}
+.cctrl button {
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background 0.3s;
+}
+.cctrl button:hover {
+  background: var(--soft);
+}
+.cctrl .cplay {
+  border: 1px solid var(--line);
+}
+.cctrl svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ---------- telefono e tablet ---------- */
+@media (max-width: 900px) {
+  .cctrl {
+    margin-top: 24px;
+  }
+  .clients {
+    padding-bottom: 48px;
+  }
+  .cgal {
+    --gap: 22px;
+    --card-w: clamp(170px, 46vw, 240px);
+    height: 120px;
+    margin-top: 24px;
+  }
+  .ccard-in {
+    font-size: 23px;
+    gap: 7px;
+  }
+  .cgal-wrap {
+    --glass-w: 40px;
+  }
+  .cglass {
+    top: 6px;
+    bottom: 6px;
+  }
+  .cglass.l {
+    border-radius: 0 12px 12px 0;
+  }
+  .cglass.r {
+    border-radius: 12px 0 0 12px;
+  }
+}

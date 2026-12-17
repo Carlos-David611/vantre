@@ -1,0 +1,42 @@
+/* ---------- sovrapposizione ----------
+   il video resta fermo (sticky) e la sezione dopo ci scorre sopra: serve lo sfondo pieno */
+.reel-cover{position:relative}
+.reel-cover>.proc{position:relative;z-index:1;display:flow-root;background:#fff}
+
+/* ---------- copertina ---------- */
+.reel{position:sticky;top:0;height:100vh;height:100svh;background:#000}
+.reel-box{position:relative;display:block;width:100%;height:100%;overflow:hidden;color:#fff;text-align:left;cursor:pointer}
+.reel-box img{object-fit:cover}
+.reel-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 60%)}
+.reel-box:focus-visible{outline-offset:-6px;outline-color:#fff}
+.reel-lg{position:absolute;left:8.8%;top:24%;z-index:2}
+.reel-lg small{display:block;font-size:14px;font-weight:700;margin-top:6px}
+
+/* ---------- tasto play: trasparente, con il triangolo bianco leggero ---------- */
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;z-index:2;display:grid;place-items:center;border-radius:50%;
+  background:transparent;border:1.5px solid rgba(255,255,255,.55);color:rgba(255,255,255,.8);
+  transition:transform .4s var(--ease-out),background .3s,border-color .3s,color .3s}
+.play svg{width:46px;height:46px}
+@media (hover:hover){.reel-box:hover .play{transform:scale(1.08);background:rgba(255,255,255,.12);border-color:#fff;color:#fff}}
+
+/* ---------- video: parte dentro la sezione, al posto della copertina ---------- */
+.reel .vid{position:absolute;inset:0;z-index:3;background:#000;animation:vid-in .4s var(--ease-out)}
+.reel .vid[hidden]{display:none}
+@keyframes vid-in{from{opacity:0}}
+.reel .vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+/* la × sta sotto la barra del menu, che è fissa in alto */
+.reel .vid .x{position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:calc(var(--nav-h) + 20px);z-index:1;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;transition:background .3s,color .3s}
+.reel .vid .x svg{width:24px;height:24px}
+.reel .vid .x:focus-visible{outline-color:#fff}
+@media (hover:hover){.reel .vid .x:hover{background:#fff;color:#000}}
+.reel .vid .msg{height:100%;display:grid;place-items:center;color:#ddd;padding:40px;text-align:center;font-size:16px;line-height:1.5}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width:900px){
+  .reel{height:80vh;height:80svh}
+  .play{width:80px;height:80px;margin:-40px 0 0 -40px}
+  .play svg{width:34px;height:34px}
+}
+
+/* ---------- stampa: il video non serve sulla carta ---------- */
+@media print{.reel{display:none!important}}

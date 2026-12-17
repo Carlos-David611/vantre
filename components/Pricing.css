@@ -1,0 +1,48 @@
+/* Prezzi: stili della sezione (components/Pricing.jsx).
+   Il titolo rosso che si accende con lo scroll è comune a tutte: .rhead.red e --red-title in app/globals.css */
+
+.subl{width:min(1500px,calc(100% - 2*var(--pad)*5));margin:30px auto 0}
+.subl div{font-size:clamp(20px,1.9vw,34px);font-weight:500;letter-spacing:-.05em;color:#555;padding:12px 0;border-bottom:1px solid var(--line)}
+.billing{display:flex;justify-content:center;align-items:center;gap:14px;margin:60px auto 0;font-size:14px;color:var(--mute)}
+.toggle{display:inline-flex;font-size:13px;font-weight:600;text-transform:uppercase;border:1px solid #d6d6d9;border-radius:30px;padding:3px;background:#fff}
+.toggle button{padding:0 16px;min-height:38px;border-radius:30px;letter-spacing:0;transition:background .35s,color .35s}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plans-list{width:min(1820px,calc(100% - 2*var(--pad)));margin:30px auto 0;display:flex;flex-direction:column;gap:10px}
+.plan{display:grid;grid-template-columns:180px 1fr 1fr 300px;gap:30px;background:var(--soft);border-radius:6px;padding:26px 30px;align-items:start}
+.plan .ph{width:150px;height:200px;position:relative}
+.plan .ph .minic{width:110px;height:170px;left:10px;top:10px;transform:none}
+.plan .ph .sym{width:58px;height:58px}
+.plan h3{font-size:clamp(28px,2.3vw,44px);font-weight:500;letter-spacing:-.05em}
+.price{display:flex;align-items:flex-start;font-size:clamp(34px,2.6vw,50px);font-weight:500;letter-spacing:-.05em;margin-top:6px}
+.price .cur{font-size:.55em;color:#999;margin-top:.15em;margin-right:4px}
+.price .per{font-size:.34em;color:var(--mute);align-self:flex-end;margin:0 0 .5em 8px;letter-spacing:-.01em}
+.plan .dur{font-size:15px;color:#666;margin-top:16px}.plan .dur b{color:var(--ink);font-weight:500;margin-left:6px}
+.plan ul{font-size:15px;line-height:2.1;color:#333;padding-top:8px}
+.plan li::before{content:"✓";color:var(--red);margin-right:10px}
+.plan .act p{font-size:14px;color:#555;line-height:1.4;margin-top:20px;max-width:220px}
+.plan .act .pill{margin-top:0;color:var(--red-ink);padding:16px 26px}
+
+/* ---------- schermi medi ---------- */
+@media (max-width:1200px){
+  .plan{grid-template-columns:150px 1fr 1fr;row-gap:24px}
+  .plan .act{grid-column:2/-1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .plan .act p{margin-top:0}
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width:900px){
+  .subl{width:calc(100% - 2*var(--pad))}
+  .plan{grid-template-columns:1fr;padding:24px}
+  /* al posto della carta resta un quadratino colorato con il simbolo */
+  .plan{row-gap:18px}
+  .plan .ph{width:60px;height:60px}
+  .plan .ph .minic{left:0;top:0;width:60px;height:60px;padding:0;border-radius:8px;box-shadow:none}
+  .plan .ph .minic>:not(.sym),.plan .ph .minic::after{display:none}
+  .plan .ph .sym{top:50%;width:34px;height:34px}
+  .plan .act{grid-column:auto}
+}
+
+/* ---------- telefono piccolo ---------- */
+@media (max-width:520px){
+  .billing{flex-direction:column;gap:8px}
+}

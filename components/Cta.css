@@ -1,0 +1,13 @@
+/* Blocco "Prenota una call" in versione grande (Cta.jsx, prop "big"): Giulia Ferri (Metodo), Marco Selva (Competenze e pagine
+   dei progetti), Luca Moretti (Prezzi), Sara Okafor (Team), Elena Voss (FAQ).
+   La versione normale (.cta, .person) è in app/globals.css */
+.cta.big{gap:clamp(40px,6vw,110px)}
+.cta.big small{font-size:14px}
+.cta.big :is(h2,h3){font-size:clamp(28px,3.2vw,60px);line-height:1.1;margin-top:20px;max-width:none}
+.cta.big .who{padding-top:0}
+
+/* ritratto con nome e ruolo a fianco: anche nel pannello dei contatti (ContactDialog.jsx) e per Nora Lindqvist (CaseStudy.jsx) */
+.person.big{gap:20px;align-items:flex-start;margin-top:44px}
+.person.big .ph{width:64px;height:88px;border-radius:5px}
+.person.big b{font-size:21px;font-weight:700;line-height:1.1}
+.person.big span{font-size:18px;line-height:1.4;margin-top:12px;letter-spacing:-.02em;max-width:260px}

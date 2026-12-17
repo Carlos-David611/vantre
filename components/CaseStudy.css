@@ -1,0 +1,40 @@
+/* Storie di clienti: stili della sezione (components/CaseStudy.jsx).
+   Il titolo rosso che si accende con lo scroll è comune a tutte: .rhead.red e --red-title in app/globals.css */
+
+.case{width:min(1820px,calc(100% - 2*var(--pad)));margin:40px auto 0}
+.case .top{display:grid;grid-template-columns:2fr 3fr;gap:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.case .txt{padding:50px 40px;display:flex;flex-direction:column}
+.case .cl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.04em}
+.case h3{font-size:clamp(28px,2.3vw,44px);font-weight:600;letter-spacing:-.06em;margin-top:24px}
+.case .txt p{font-size:16px;color:#555;margin-top:22px;line-height:1.5;max-width:520px}
+.case .txt a{margin-top:auto;padding-top:40px;font-size:20px;color:#555;display:flex;gap:12px;align-items:center;min-height:var(--tap)}
+/* stesse proporzioni della foto (16:9), così logo e schermo si vedono interi */
+.case .img{position:relative;aspect-ratio:16/9;overflow:hidden}
+.case .img img{object-fit:cover}
+.case .bot{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px}
+.case .met,.case .qt{background:var(--soft);border-radius:6px;padding:34px 30px}
+.case .met .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.case .met .hd h4{font-size:clamp(22px,1.9vw,34px);font-weight:500;letter-spacing:-.05em}
+.case .met .hd span{font-size:15px}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px}
+.mrow>div{padding:0 24px;border-left:1px solid #ddd}.mrow>div:first-child{border:0;padding-left:0}
+.mrow .v{font-size:clamp(40px,3.6vw,70px);font-weight:500;letter-spacing:-.06em;display:flex;align-items:flex-start}
+.mrow .v sup{font-size:.42em;color:var(--mute);margin-left:6px;line-height:1.1}
+.mrow p{font-size:12px;color:#666;margin-top:10px;line-height:1.35}
+.case .qt .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.case .qt .h i{color:var(--red);font-style:normal;letter-spacing:2px;font-size:13px}
+.case .qt blockquote{font-size:17px;color:#444;margin-top:30px;line-height:1.45}
+
+/* ---------- schermi medi: testo sopra, foto sotto ---------- */
+@media (max-width:1200px){
+  .case .top{grid-template-columns:1fr}
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width:900px){
+  .case .bot{grid-template-columns:1fr}
+  .case .txt{padding:32px 24px}
+  .mrow{grid-template-columns:1fr;gap:24px;margin-top:30px}
+  .mrow>div{border:0;padding:0;border-top:1px solid #ddd;padding-top:18px}
+  .mrow>div:first-child{border-top:0;padding-top:0}
+}

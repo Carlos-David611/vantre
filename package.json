@@ -1,0 +1,25 @@
+{
+  "name": "vantre-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13",
+    "next": "^16.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1"
+  }
+}

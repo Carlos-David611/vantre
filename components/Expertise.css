@@ -1,0 +1,77 @@
+/* Competenze: stili della sezione (components/Expertise.jsx).
+   Il titolo rosso che si accende con lo scroll è comune a tutte: .rhead.red e --red-title in app/globals.css */
+
+.lead{text-align:center;font-size:clamp(20px,1.7vw,30px);font-weight:500;letter-spacing:-.04em;color:#444;padding:40px var(--pad) 20px}
+.bento{width:min(1820px,calc(100% - 2*var(--pad)));margin:60px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bx{background:#fff;border-radius:6px;position:relative;overflow:hidden;border:1px solid #efefef}
+.bento-top{grid-column:1/-1;display:grid;grid-template-columns:1.6fr .25fr 1fr 1fr;gap:10px}
+.founder{padding:40px;min-height:430px}
+.founder .stars{color:var(--red);display:flex;gap:4px}
+.founder h3{font-size:clamp(28px,2.3vw,44px);font-weight:600;letter-spacing:-.06em;margin-top:20px}
+.founder p{font-size:17px;color:#444;line-height:1.45;margin-top:22px;max-width:470px}
+.founder .who{display:flex;gap:26px;align-items:flex-end;margin-top:40px}
+.founder .who .ph{width:150px;height:160px;border-radius:4px;overflow:hidden;position:relative;flex:none}
+.founder .who .ph video{display:block;width:100%;height:100%;object-fit:cover}
+.founder .who .sign{display:block;color:#222;width:180px;height:60px}
+.founder .who b{display:block;font-weight:500;font-size:17px;margin-top:6px}
+.founder .who span{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;margin-top:6px;font-weight:600}
+.strip{background:#f0f0f1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 0}
+.strip span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;color:#666}
+.strip b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;letter-spacing:.4em;font-weight:700}
+.yrs{background:radial-gradient(120% 80% at 50% 20%,#3a3a3d,#0d0d0e 70%);color:#eee;text-align:center;padding:24px 20px}
+.yrs .sm{font-size:11px;letter-spacing:.4em;font-weight:700;opacity:.7}
+.yrs .big{font-size:clamp(60px,5.2vw,100px);font-weight:600;letter-spacing:-.07em;margin-top:40px;line-height:1;color:#e8e8e8;display:flex;justify-content:center;text-shadow:0 10px 40px rgba(255,255,255,.12)}
+.yrs h3{font-size:clamp(28px,2.3vw,42px);font-weight:600;letter-spacing:-.05em;line-height:1.05;margin-top:56px}
+.yrs p{font-size:14px;color:#bbb;margin-top:22px;line-height:1.4;position:relative;padding-top:18px}
+.yrs p::before{content:"";position:absolute;left:50%;top:0;width:30px;height:1px;background:#666;margin-left:-15px}
+.vis{text-align:center;padding:24px}
+.vis h3{font-size:clamp(26px,2.1vw,40px);font-weight:500;letter-spacing:-.05em;line-height:1.05}
+.vis h3 em{font-style:normal;color:var(--red);display:block}
+.vis p{font-size:14px;color:#666;margin-top:20px;line-height:1.4}
+.vis .im{position:relative;height:220px;margin-top:24px;border-radius:4px;overflow:hidden}
+.vis .im img{object-fit:cover}
+.pencil{grid-row:span 2;text-align:center;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px}
+.pencil .im{position:relative;width:100%;aspect-ratio:6/5;border-radius:4px;overflow:hidden;margin-bottom:auto}
+.pencil .im img{object-fit:cover}
+.pencil h3{font-size:clamp(28px,2.3vw,44px);font-weight:500;letter-spacing:-.05em;line-height:1.05;margin-top:30px}
+.pencil p{font-size:14px;color:#666;margin-top:18px;line-height:1.4}
+.plans{grid-column:span 2;padding:36px;display:flex;justify-content:space-between;gap:20px;min-height:270px}
+.plans h3,.mt h3{font-size:clamp(24px,2.1vw,40px);font-weight:500;letter-spacing:-.05em}
+.plans p{font-size:15px;color:#555;margin-top:16px;line-height:1.4}
+.plans .pill.out{margin-top:60px;border:0;padding:0;font-size:20px}
+.pcards-mini{position:relative;width:260px;height:180px;flex:none}
+.redcard{grid-row:span 2;background:#df2b38;color:#fff;padding:30px;border:0;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.redcard h3{font-size:clamp(22px,1.8vw,32px);font-weight:500;letter-spacing:-.04em}
+.redcard .big{font-size:clamp(70px,6vw,120px);font-weight:600;letter-spacing:-.06em;display:flex;margin-top:20px}
+.redcard .big sup{font-size:.36em;margin-left:6px;line-height:1.2}
+.redcard .rule{width:40px;height:1px;background:rgba(255,255,255,.5);margin-top:24px}
+.redcard p{font-size:17px;font-weight:500}
+.mt{padding:30px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.mt .top{display:flex;justify-content:space-between}
+.mt .top i{color:var(--red-ink);font-style:normal}
+.mt .v{font-size:clamp(52px,4.2vw,80px);font-weight:500;letter-spacing:-.06em;display:flex}
+.mt .v sup{font-size:.4em;color:var(--mute);margin-left:4px;line-height:1.1}
+.mt .bt{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#666}
+.mt .bt span{border:1px solid var(--line);border-radius:30px;padding:3px 10px;font-size:12px}
+
+/* ---------- schermi medi ---------- */
+@media (max-width:1200px){
+  .bento-top{grid-template-columns:1fr 1fr}
+  .bento-top .strip{display:none}
+  .founder{grid-column:1/-1;min-height:0}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-column:1/-1}
+  .pencil,.redcard{grid-row:auto;min-height:480px}
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width:900px){
+  .bento,.bento-top{grid-template-columns:1fr}
+  .plans{flex-direction:column}
+  .plans .pill.out{margin-top:30px}
+  .pencil,.redcard{min-height:0}
+  .redcard{gap:40px}
+  .founder{padding:28px 24px}
+  .founder .who{flex-wrap:wrap}
+  .founder .who .ph{width:120px;height:130px}
+}

@@ -1,0 +1,40 @@
+/* Il team: stili della sezione (components/Team.jsx).
+   Il titolo rosso che si accende con lo scroll è comune a tutte: .rhead.red e --red-title in app/globals.css */
+
+/* foto ferma, a tutta larghezza; mai più alta dell'80% dello schermo */
+.team-photo{position:relative;margin:40px var(--pad) 0;height:min(56vw,80vh);overflow:hidden;border-radius:4px}
+.team-photo img{object-fit:cover;object-position:center 30%}
+.team-lines{width:min(1440px,calc(100% - 2*var(--pad)*8));margin:60px auto 0}
+.team-lines div{font-size:clamp(20px,1.9vw,34px);font-weight:500;letter-spacing:-.05em;color:#444;padding:12px 0;border-bottom:1px solid var(--line)}
+.members{display:grid;grid-template-columns:repeat(3,1fr);width:min(1440px,calc(100% - 2*var(--pad)*8));margin:120px auto 0}
+/* le tre schede condividono le righe: i ritratti restano allineati anche se un testo è più lungo */
+.mem{grid-row:span 6;display:grid;grid-template-rows:subgrid;align-content:start;padding:0 30px;border-left:1px solid #f0f0f0}
+.mem h3{font-size:clamp(18px,1.3vw,24px);font-weight:500;letter-spacing:-.04em;line-height:1.25;min-height:2.6em}
+.mem .ds{font-size:14px;color:#666;line-height:1.5;margin-top:18px;min-height:5em}
+.mem .ph{width:min(240px,100%);aspect-ratio:3/4;border-radius:3px;margin-top:40px;overflow:hidden;position:relative}
+.mem .ph img{object-fit:cover;filter:grayscale(.2)}
+.mem b{display:block;margin-top:40px;font-size:22px;font-weight:500;letter-spacing:-.04em}
+.mem>span{display:block;font-size:13px;text-transform:uppercase;color:var(--mute);margin-top:8px;font-weight:600;letter-spacing:0}
+.mem .soc{display:flex;gap:4px;margin-top:22px;margin-left:-12px}
+.mem .soc a{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;transition:color .3s}
+.mem .soc a:hover{color:var(--red-ink)}
+.mem .soc svg{width:20px;height:20px}
+.meet{display:flex;justify-content:space-between;align-items:center;gap:20px;width:min(1440px,calc(100% - 2*var(--pad)*8));margin:50px auto 0;background:var(--soft);border-radius:6px;padding:36px 30px;font-size:17px}
+.meet a{font-size:22px;display:flex;align-items:center;gap:14px;letter-spacing:-.04em;min-height:var(--tap);flex:none}
+
+/* ---------- schermi medi ---------- */
+@media (max-width:1200px){
+  .members,.team-lines,.meet{width:calc(100% - 2*var(--pad)*2)}
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width:900px){
+  .team-photo{margin-top:24px;height:auto;aspect-ratio:4/3}
+  .team-lines{margin-top:30px;width:calc(100% - 2*var(--pad))}
+  .members{grid-template-columns:1fr;gap:60px;margin-top:70px;width:calc(100% - 2*var(--pad))}
+  .mem{display:block;padding:0;border:0}
+  .mem h3,.mem .ds{min-height:0}
+  .mem .ph{margin-top:24px}
+  .mem b{margin-top:24px}
+  .meet{flex-direction:column;align-items:flex-start;width:calc(100% - 2*var(--pad));padding:28px 24px}
+}

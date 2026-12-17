@@ -1,0 +1,55 @@
+/* ---------- TESTIMONIALS: ogni recensione è la faccia di un cubo che gira da solo ---------- */
+.testi{--turn:1.3s;position:relative;background:radial-gradient(100% 120% at 70% 40%,#2e2e30,#0f0f10 70%);color:#fff;padding:70px 0 clamp(40px,8vh,100px);overflow:hidden}
+.testi::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.03),transparent);pointer-events:none}
+.testi .sec-title{padding:0 var(--pad) 40px}
+.testi .sec-title h2{background:linear-gradient(180deg,#f6eee2,#cfc4b3);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- sovrapposizione ----------
+   le recensioni restano ferme (sticky) e "Storie di clienti" ci scorre sopra: serve lo sfondo pieno.
+   --over = altezza schermo meno altezza sezione, la calcola Testimonials.jsx */
+.testi-cover{position:relative;background:#161617}
+.testi-cover>.testi{position:sticky;top:min(var(--nav-h),var(--over,var(--nav-h)));min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h))}
+.testi-cover>.stories{position:relative;z-index:1;display:flow-root;background:#fff}
+
+/* container-type: serve a misurare la larghezza del cubo (100cqw) */
+.tslides{container-type:inline-size;position:relative;display:grid;width:min(1400px,calc(100% - 2*var(--pad)*4));margin:0 auto;perspective:2800px}
+
+/* altezza: titolo e scheda devono stare insieme in una schermata, sotto il menu */
+/* le facce stanno una sopra l'altra e girano attorno al centro del cubo (mezza larghezza dietro) */
+.ts{grid-area:1/1;position:relative;display:grid;grid-template-columns:1fr 46%;min-height:clamp(360px,calc(100svh - 390px),620px);background:#1c1c1e;overflow:hidden;backface-visibility:hidden;transform-origin:50% 50% -50cqw}
+.ts.wait{transform:rotateY(90deg);visibility:hidden}
+.ts.on{transform:none;transition:transform var(--turn) var(--ease)}
+.ts.out{transform:rotateY(-90deg);visibility:hidden;transition:transform var(--turn) var(--ease),visibility 0s var(--turn)}
+/* ombra: la faccia si scurisce mentre si gira */
+.ts::after{content:"";position:absolute;inset:0;background:#000;opacity:.65;pointer-events:none;transition:opacity var(--turn) var(--ease)}
+.ts.on::after{opacity:0}
+.ts.wait::after{transition:none}
+
+.ts .tq{align-self:center;padding:30px clamp(30px,4vw,70px)}
+.ts .tq>svg{width:64px;color:var(--red)}
+.ts blockquote{font-size:clamp(21px,1.75vw,31px);font-weight:600;letter-spacing:-.04em;line-height:1.25;margin-top:clamp(18px,3vh,30px)}
+.ts .nm{margin-top:clamp(20px,4vh,36px);font-size:clamp(20px,1.5vw,28px);font-weight:500;letter-spacing:-.04em;font-style:normal;display:block}
+.ts .rl{color:#bbb;font-size:17px;margin-top:6px}
+.ts .co{color:#a5a5a5;font-size:14px;margin-top:20px}
+.ts .im{position:relative}
+.ts .im img{object-fit:cover}
+
+@media (max-width:900px){
+  .testi{padding:60px 0 70px}
+  .tslides{width:calc(100% - 2*var(--pad));perspective:1400px}
+  .ts{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}
+  .ts .im{order:-1;aspect-ratio:4/3;max-height:420px;width:100%}
+  .ts .tq{align-self:start;padding:30px 24px 36px}
+  .ts .tq>svg{width:48px}
+  .ts blockquote{margin-top:22px}
+  .ts .nm{margin-top:26px}
+}
+
+/* senza animazioni (o in stampa) le recensioni si leggono tutte, una sotto l'altra */
+.reduce .tslides{gap:24px}
+.reduce .ts{grid-area:auto;transform:none;visibility:visible;transition:none}
+.reduce .ts::after{display:none}
+@media print{
+  .ts{grid-area:auto;transform:none!important;visibility:visible!important}
+  .ts::after{display:none}
+}

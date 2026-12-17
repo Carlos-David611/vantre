@@ -1,0 +1,31 @@
+/* avviso sui progetti di fantasia: sparisce con real: true nel progetto (lib/data.js) */
+.page-head>.demo-note{display:inline-block;margin-top:28px;padding:8px 14px;border-radius:4px;background:var(--soft);color:var(--mute);font-size:15px;line-height:1.4}
+
+/* Case study completo nella pagina di un progetto (testi in lib/caseStudies.js) */
+.study{width:min(1400px,calc(100% - 2*var(--pad)));margin:90px auto 0}
+.study .lead-in{font-size:clamp(24px,2.5vw,44px);font-weight:500;letter-spacing:-.05em;line-height:1.2;max-width:24em;text-wrap:pretty}
+.study section{display:grid;grid-template-columns:1fr 2fr;gap:24px 60px;margin-top:70px;padding-top:28px;border-top:1px solid var(--line)}
+.study h2{font-size:clamp(24px,2vw,36px);font-weight:600;letter-spacing:-.05em;line-height:1.1}
+.study .tx{font-size:clamp(17px,1.3vw,21px);line-height:1.55;color:#333;max-width:40em}
+.study .tx p+p{margin-top:1em}
+.study dl{margin-top:26px}
+.study dl div{display:grid;grid-template-columns:8em 1fr;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.study dt{font-weight:600;color:var(--ink)}
+
+.study .res{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.study .res b{display:block;font-size:clamp(44px,5vw,92px);font-weight:500;letter-spacing:-.06em;line-height:1;color:var(--ink)}
+.study .res small{font-size:17px;letter-spacing:-.02em;color:var(--mute);margin-left:6px;font-weight:500}
+.study .res span{display:block;font-size:15px;line-height:1.4;color:#555;margin-top:12px}
+
+.study figure{margin-top:70px;background:var(--soft);border-radius:6px;padding:clamp(28px,4vw,64px)}
+.study blockquote{font-size:clamp(22px,2.2vw,38px);font-weight:500;letter-spacing:-.045em;line-height:1.25;max-width:26em;text-wrap:pretty}
+
+@media (max-width:900px){
+  .study{margin-top:50px}
+  .study section{grid-template-columns:1fr;margin-top:48px}
+  .study .res{grid-template-columns:1fr}
+  .study figure{margin-top:48px}
+}
+@media (max-width:520px){
+  .study dl div{grid-template-columns:1fr}
+}

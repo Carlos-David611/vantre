@@ -158,9 +158,9 @@ docs/                 immagini di questa pagina
 
 ## Da fare prima di andare online
 
-1. **Collegare i form a un servizio email/newsletter** (punti `>>>` nelle route API). Ora chi scrive vede il messaggio di conferma, ma non viene inviato nulla.
+1. **Collegare i form a un servizio email/newsletter** (punti `>>>` nelle route API). Ora non viene inviato né salvato nulla, e il modulo lo dice a chi scrive. Quando il collegamento funziona, togli `demo: true` dalle due route.
 2. Inserire la privacy policy e i termini definitivi (`app/privacy/page.jsx`).
 3. Mettere email, telefono e link social reali in `lib/data.js` e il numero WhatsApp in `components/ContactDialog.jsx`. L'email è scritta anche in `components/Form.jsx` e `components/Footer.jsx`.
-4. Aggiornare il dominio, se non è `vantre.studio`: `siteUrl` in `lib/data.js`.
-5. I clienti sono di fantasia. Le pagine dei progetti lo dicono (la riga sparisce con `real: true` in `lib/data.js`); nella home vanno sostituiti, segnalati o tolti recensioni, premi, risultati e statistiche.
+4. Dominio: su Vercel l'indirizzo del sito viene preso da solo, anche quando colleghi un dominio tuo. Altrove si imposta in `siteUrl`, in `lib/data.js`.
+5. I clienti sono di fantasia. Le pagine dei progetti lo dicono (la riga sparisce con `real: true` in `lib/data.js`); nel footer c'è un avviso per tutto il sito. Vanno lasciati finché recensioni, premi, risultati e statistiche non sono veri.
 6. Appena online: registrare il sito su Google Search Console, inviare `/sitemap.xml` e creare il profilo dell'attività su Google.

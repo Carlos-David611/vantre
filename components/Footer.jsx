@@ -128,6 +128,7 @@ export default function Footer({ home = true }) {
               {contact.phone}
             </a>
             <p className="cp">© 2018–2026 Vantre Studio. Tutti i lavori, tutti i diritti.</p>
+            <p className="cp">Sito dimostrativo: clienti, progetti, recensioni, premi e dati sono di fantasia.</p>
           </address>
           <Mark className="mk" />
         </div>

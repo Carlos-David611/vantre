@@ -53,7 +53,10 @@ export function useForm(endpoint, validate, okText) {
       ref.current?.reset();
       setTried(false);
       setErrors({});
-      setStatus({ kind: "ok", text: okText });
+      setStatus({
+        kind: "ok",
+        text: json.demo ? "Sito dimostrativo: i dati sono corretti, ma non sono stati inviati né salvati." : okText,
+      });
     } catch {
       setStatus({ kind: "bad", text: "Sembra che tu sia offline. Controlla la connessione e riprova." });
     }

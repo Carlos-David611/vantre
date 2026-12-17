@@ -19,7 +19,7 @@ export async function POST(req) {
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   // >>> subscribe the address here
-  console.info("[newsletter]", { email: data.email });
+  // then remove `demo`: it makes the form say that nothing was sent
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, demo: true });
 }

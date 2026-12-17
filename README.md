@@ -43,7 +43,7 @@ Sito vetrina in italiano per VANTRE®, uno studio di design con sede a Milano. P
 ## Avvio
 
 ```bash
-git clone https://github.com/carlitos-95/vantre.git
+git clone https://github.com/Carlos-David611/vantre.git
 cd vantre
 npm install
 npm run dev      # sviluppo  -> http://localhost:3000

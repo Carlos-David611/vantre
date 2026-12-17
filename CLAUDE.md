@@ -23,7 +23,7 @@ npm start        # serve the build
 
 - There is no test suite. Verify with `build`, `lint`, and by loading pages in a browser.
 - A dev server is often already running on :3000. `next dev` refuses to start a second one for the same directory: reuse the existing server, which hot-reloads. To measure real speed use `build` + `next start -p <other port>`: dev compiles pages on first open and does not prefetch links.
-- Git repository: `github.com/carlitos-95/vantre` (public). Never commit secrets or personal data; commit or push only when the owner asks. `docs/` holds the README screenshots.
+- Git repository: `github.com/Carlos-David611/vantre` (public). Never commit secrets or personal data; commit or push only when the owner asks. `docs/` holds the README screenshots.
 
 ## Architecture
 

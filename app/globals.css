@@ -338,6 +338,12 @@ dialog.panel.show::backdrop{background:rgba(0,0,0,.55)}
   .hero-mark{position:static;display:inline-block;vertical-align:.2em;margin-left:.1em}
 }
 
+/* upright tablets: "DA IGNORARE" stays on one line (about 6.2em), or the title would cover the woman's face */
+@media (min-width:521px) and (max-width:900px) and (orientation:portrait){
+  .hero-head{font-size:calc((100vw - 2*var(--pad)) / 6.3)}
+  .hero-head .l3 br{display:none}
+}
+
 @media (max-width:520px){
   .hero{grid-template-columns:1fr auto}
   .hero-media img{object-position:62% 50%}

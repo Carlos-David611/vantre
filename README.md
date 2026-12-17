@@ -69,7 +69,7 @@ Per provarlo sul telefono: avvia la build con `npm start`, collega il telefono a
 | Elenco dei clienti (galleria curva) | `components/Clients.jsx` |
 | Immagini | `public/immagini/` (vedi [Cambiare una foto](#cambiare-una-foto)) |
 | Anteprima della home per social e WhatsApp | `public/immagini/anteprima-social.jpg` (percorso in `lib/seo.js`) |
-| Immagine della hero | `public/immagini/studio.webp` (percorso in `components/Hero.jsx`) |
+| Immagine della hero | `public/immagini/studio.webp` e, per telefono e tablet in verticale, `studio-verticale.webp` (percorsi in `components/Hero.jsx`) |
 | Video showreel | `public/video/Vantre_promotional_agency.mp4` (percorso in `components/Showreel.jsx`) |
 | Icone del sito | `public/icone/` (solo `favicon.ico` resta in `app/`, dove la cercano i browser) |
 | Video del fondatore | `public/video/che_ti_saluta.mp4` (percorso in `components/Expertise.jsx`) |

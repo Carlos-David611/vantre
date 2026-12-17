@@ -73,7 +73,7 @@ ul,ol{list-style:none}
 
 /* ---------- HERO ---------- */
 /* grid keeps the title below the top block: if they don't both fit, the hero grows instead of overlapping */
-.hero{position:relative;min-height:560px;min-height:max(560px,88vh);min-height:max(560px,88svh);background:var(--dark);overflow:hidden;color:#fff;
+.hero{position:relative;min-height:560px;min-height:max(560px,92vh);min-height:max(560px,92svh);background:var(--dark);overflow:hidden;color:#fff;
   display:grid;grid-template-columns:50.5% 1fr;grid-template-rows:auto minmax(48px,1fr) auto;padding:calc(var(--nav-h) + 64px) 0 max(2vh,env(safe-area-inset-bottom))}
 .hero-media{position:absolute;inset:0;will-change:transform}
 .hero-media img{object-fit:cover;filter:saturate(1.08) contrast(1.04)}
@@ -99,7 +99,7 @@ ul,ol{list-style:none}
 }
 @keyframes hero-line{from{translate:0 var(--line-from,110%)}}
 /* phones: the texts slide in already visible, so they are readable (and counted by Google) from the first paint */
-@media (max-width:900px){.hero-head{--line-from:40%}.hero-top{--fade-from:1}.hero .hero-head .l>span{animation-duration:.8s;animation-delay:0s}}
+@media (max-width:900px){.hero-head{--line-from:40%}.hero-top,.hero-svc{--fade-from:1}.hero .hero-head .l>span{animation-duration:.8s;animation-delay:0s}}
 @keyframes hero-in{from{opacity:var(--fade-from,0);translate:0 20px}}
 @keyframes hero-zoom{from{scale:1.18}}
 .hero-top{position:relative;grid-area:1/1;margin-top:2px;padding:0 var(--pad);display:flex}
@@ -110,10 +110,13 @@ ul,ol{list-style:none}
 .hero-svc small{font-size:13px;font-weight:600;display:block;margin:0 0 10px 18px;letter-spacing:0}
 .hero-svc ul{border-left:2px solid var(--red);padding-left:18px}
 .hero-svc li{font-size:clamp(24px,2.1vw,40px);font-weight:600;letter-spacing:-.05em;line-height:1.2}
-.hero-head{position:relative;grid-area:3/1/4/3;padding:0 var(--pad);font-weight:700;font-size:clamp(46px,8.6vw,168px);line-height:.79;letter-spacing:-.07em;text-transform:uppercase}
+/* the svh limits keep the title at the shoulder of the man in the grey T-shirt, just below the two faces (55.5% of the photo height),
+   also on wide, short screens: recompute them if the photo or the hero height changes */
+.hero-head{position:relative;grid-area:3/1/4/3;padding:0 var(--pad);font-weight:700;font-size:clamp(46px,min(10.1vw,16svh,18svh - 1.2vw),196px);line-height:.79;letter-spacing:-.07em;text-transform:uppercase}
 .hero-head .l{display:block;overflow:hidden;padding-top:.06em}
 .hero-head .l>span{display:inline-block;will-change:transform;position:relative}
 .hero-head .l1{color:var(--red)}
+.hero-head br{display:none}
 .hero-head .l2>span{background:linear-gradient(180deg,#ef4655 0%,#f3d6cf 55%,#fff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-head .l3{color:#fff}
 .hero-mark{position:absolute;width:.5em;height:.5em;color:var(--red);top:.1em;right:-.6em}
@@ -281,7 +284,8 @@ dialog.panel.show::backdrop{background:rgba(0,0,0,.55)}
    ========================================================= */
 @media (max-width:1200px){
   .nav>nav{width:52%}
-  .hero{grid-template-columns:56% 1fr}
+  .hero{grid-template-columns:56% 1fr;min-height:max(620px,100vh);min-height:max(620px,100svh)}
+  .hero-head{font-size:max(46px,min(11.4vw,17.3svh,20svh - 1.25vw))}
 }
 
 @media (max-width:900px){
@@ -290,10 +294,13 @@ dialog.panel.show::backdrop{background:rgba(0,0,0,.55)}
   .burger{display:block}
   .logo{font-size:17px}
 
-  .hero{min-height:520px;min-height:max(520px,88vh);min-height:max(520px,88svh);grid-template-columns:1fr;padding-top:calc(var(--nav-h) + 32px)}
-  .hero-svc,.hero-side{display:none}
+  .hero{min-height:max(560px,100vh);min-height:max(560px,100svh);padding-top:calc(var(--nav-h) + 32px)}
+  .hero-side{display:none}
   .hero-top{margin-top:0}
-  .hero-head{grid-area:3/1}
+  .hero .kicker{font-size:6.6vw}
+  .hero-svc li{font-size:3.8vw}
+  /* "CREIAMO BRAND" + asterisk is ~8.2em wide: size it so the first line always fits */
+  .hero-head{font-size:calc((100vw - 2*var(--pad)) / 8.4)}
   .addr{font-size:14px;margin-top:18px}
 
   .sec-title{padding:80px var(--pad) 40px}
@@ -322,10 +329,23 @@ dialog.panel.show::backdrop{background:rgba(0,0,0,.55)}
   .psoc{margin-top:28px;order:3}
 }
 
+/* upright phones and tablets: "CREIAMO / BRAND" and "DA / IGNORARE" break in two, so every line can be much larger.
+   The longest is now "IMPOSSIBILI", about 5.3em */
+@media (max-width:900px) and (orientation:portrait){
+  .hero-head{font-size:calc((100vw - 2*var(--pad)) / 5.4)}
+  .hero-head br{display:inline}
+  .hero-head .l1>span,.hero-head .l3>span{line-height:.85}
+  .hero-mark{position:static;display:inline-block;vertical-align:.2em;margin-left:.1em}
+}
+
 @media (max-width:520px){
-  /* "CREIAMO BRAND" + asterisk is ~8.2em wide: size it so the first line always fits */
-  .hero-head{font-size:calc((100vw - 2*var(--pad)) / 9.6)}
-  .hero .kicker{font-size:38px}
+  .hero{grid-template-columns:1fr auto}
+  .hero-media img{object-position:62% 50%}
+  .hero .kicker{font-size:9.7vw}
+  .hero-svc{padding-right:var(--pad)}
+  .hero-svc small{margin-left:12px}
+  .hero-svc ul{padding-left:12px}
+  .hero-svc li{font-size:5.4vw}
   .tile{height:min(48vh,360px)}
   .pill{padding:16px 24px;font-size:17px}
   .fcols{grid-template-columns:1fr}

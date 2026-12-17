@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heroServices, contact } from "@/lib/data";
@@ -119,6 +119,18 @@ function Mesh({ reduced }) {
   return <canvas ref={ref} className="mesh" aria-hidden="true" />;
 }
 
+const { props: photo } = getImageProps({
+  src: "/immagini/studio.webp",
+  alt: "Designer al lavoro nello studio Vantre a Milano",
+  fill: true,
+  loading: "eager",
+  fetchPriority: "high",
+  sizes: "100vw",
+  placeholder: "blur",
+  blurDataURL:
+    "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAkAA4BaJYwC7AYuHnERzrZ64AD+3+vaHG5/fbpHm+fFX/MU3KXqFg/UG8fm/YL4p9AY8YyVcry155L6PJC/7KEHo08xjYNN+u7S6PwAAA==",
+});
+
 export default function Hero() {
   const { reduced } = useApp();
   const root = useRef(null);
@@ -150,16 +162,12 @@ export default function Hero() {
   return (
     <section className="hero on-dark" ref={root} aria-labelledby="hero-title">
       <div className="hero-media">
-        <Image
-          src="/immagini/studio.webp"
-          alt="Designer al lavoro nello studio Vantre a Milano"
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          placeholder="blur"
-          blurDataURL="data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAkAA4BaJYwC7AYuHnERzrZ64AD+3+vaHG5/fbpHm+fFX/MU3KXqFg/UG8fm/YL4p9AY8YyVcry155L6PJC/7KEHo08xjYNN+u7S6PwAAA=="
-        />
+        {/* upright phones and tablets get their own crop: the wide photo would be enlarged too much */}
+        <picture>
+          <source media="(max-width: 900px) and (orientation: portrait)" srcSet="/immagini/studio-verticale.webp" />
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- alt is in photo */}
+          <img {...photo} />
+        </picture>
       </div>
       <Mesh reduced={reduced} />
       <div className="hero-top">
@@ -195,7 +203,8 @@ export default function Hero() {
       <h1 className="hero-head" id="hero-title">
         <span className="l l1">
           <span>
-            Creiamo brand
+            Creiamo <br />
+            brand
             <svg className="hero-mark" aria-hidden="true">
               <use href="#mark" />
             </svg>
@@ -205,7 +214,10 @@ export default function Hero() {
           <span>Impossibili</span>
         </span>{" "}
         <span className="l l3">
-          <span>da ignorare</span>
+          <span>
+            da <br />
+            ignorare
+          </span>
         </span>
       </h1>
       <div className="hero-side" aria-hidden="true">

@@ -1,6 +1,6 @@
 # VANTRE® — sito in Next.js
 
-Sito web di VANTRE®, uno studio di design con sede a Milano. Presenta lo studio, i servizi e i progetti, e invita chi lo visita a mettersi in contatto.
+Sito vetrina in italiano per VANTRE®, uno studio di design con sede a Milano. Presenta lo studio, i suoi servizi e i suoi progetti, e porta il visitatore a chiedere un contatto.
 
 ![La prima schermata del sito](docs/home.jpg)
 

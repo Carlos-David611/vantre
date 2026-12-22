@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import SectionHead from "./SectionHead";
 import Odometer from "./Odometer";
@@ -18,20 +18,23 @@ const EASE_OUT = 0.5; // secondi di video in cui rallenta prima della fine
 export default function Expertise() {
   const { reduced } = useApp();
   const founder = useRef(null);
+  // true quando il telefono rifiuta il video (iPhone in Risparmio energetico): si usa l'immagine animata
+  const [still, setStill] = useState(false);
 
   // il saluto del fondatore va in loop, muto, finché il riquadro è visibile.
   useEffect(() => {
     const v = founder.current;
     const poster = () => (v.poster = "/immagini/marco-tanabe-volto.webp");
     if (reduced) return void poster();
-    let raf = 0,
-      seen = false;
-    // iPhone in Risparmio energetico rifiuta l'avvio automatico anche da muto: riprova al primo tocco
-    const retry = () => seen && v.paused && v.play().catch(() => {});
+    let raf = 0;
+    // iPhone in Risparmio energetico rifiuta l'avvio automatico anche da muto: al suo posto va
+    // marco-tanabe-saluto.webp, un'immagine animata fatta con gli stessi fotogrammi, che il telefono non blocca
     const play = () =>
-      v.play().catch(() => {
-        addEventListener("touchend", retry, { once: true, passive: true });
-        addEventListener("click", retry, { once: true });
+      v.play().catch((err) => {
+        if (err.name !== "NotAllowedError") return;
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        setStill(true);
       });
     const pace = () => {
       const t = v.currentTime;
@@ -44,8 +47,7 @@ export default function Expertise() {
     const io = new IntersectionObserver(
       ([e]) => {
         cancelAnimationFrame(raf);
-        seen = e.isIntersecting;
-        if (!seen) return v.pause();
+        if (!e.isIntersecting) return v.pause();
         v.muted = true;
         play();
         pace();
@@ -66,8 +68,6 @@ export default function Expertise() {
     near.observe(v);
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener("touchend", retry);
-      removeEventListener("click", retry);
       near.disconnect();
       io.disconnect();
     };
@@ -104,16 +104,21 @@ export default function Expertise() {
               ogni singola fase.
             </p>
             <div className="who">
-              <div className="ph">
-                <video
-                  ref={founder}
-                  src="/video/che_ti_saluta.mp4"
-                  preload="none"
-                  muted
-                  loop
-                  playsInline
-                  aria-label="Marco Tanabe saluta con la mano"
-                />
+              <div className={still ? "ph still" : "ph"}>
+                {still ? (
+                  // la stessa ripartenza lenta del video è già nei tempi dei fotogrammi
+                  <Image src="/immagini/marco-tanabe-saluto.webp" alt="Marco Tanabe saluta con la mano" fill unoptimized />
+                ) : (
+                  <video
+                    ref={founder}
+                    src="/video/che_ti_saluta.mp4"
+                    preload="none"
+                    muted
+                    loop
+                    playsInline
+                    aria-label="Marco Tanabe saluta con la mano"
+                  />
+                )}
               </div>
               <div>
                 <svg className="sign" viewBox="0 0 180 60" fill="currentColor" aria-hidden="true">

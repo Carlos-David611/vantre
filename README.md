@@ -94,6 +94,7 @@ Per provarlo sul telefono: avvia la build con `npm start`, collega il telefono a
 1. Usa un MP4 (H.264), il più leggero possibile: quelli attuali pesano 3,5 MB (showreel) e 1,1 MB (fondatore).
 2. Mettilo in `public/video/` con un nome nuovo e aggiorna il percorso nel componente (vedi la tabella sopra).
 3. Per lo showreel cambia anche la copertina, `public/immagini/showreel-cover.webp` (percorso in `components/Showreel.jsx`).
+4. Per il video del fondatore rifai anche `public/immagini/marco-tanabe-saluto.webp`: è un'immagine animata con gli stessi fotogrammi, che compare al posto del video sugli iPhone in Risparmio energetico (lì i video non partono da soli).
 
 I due video attuali contengono una firma di Google che li indica come creati con l'AI.
 

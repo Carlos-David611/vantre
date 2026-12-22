@@ -24,7 +24,15 @@ export default function Expertise() {
     const v = founder.current;
     const poster = () => (v.poster = "/immagini/marco-tanabe-volto.webp");
     if (reduced) return void poster();
-    let raf = 0;
+    let raf = 0,
+      seen = false;
+    // iPhone in Risparmio energetico rifiuta l'avvio automatico anche da muto: riprova al primo tocco
+    const retry = () => seen && v.paused && v.play().catch(() => {});
+    const play = () =>
+      v.play().catch(() => {
+        addEventListener("touchend", retry, { once: true, passive: true });
+        addEventListener("click", retry, { once: true });
+      });
     const pace = () => {
       const t = v.currentTime;
       const k = Math.min(1, t / EASE_IN, (v.duration - t) / EASE_OUT);
@@ -36,9 +44,10 @@ export default function Expertise() {
     const io = new IntersectionObserver(
       ([e]) => {
         cancelAnimationFrame(raf);
-        if (!e.isIntersecting) return v.pause();
+        seen = e.isIntersecting;
+        if (!seen) return v.pause();
         v.muted = true;
-        v.play().catch(() => {});
+        play();
         pace();
       },
       { threshold: 0.3 },
@@ -57,6 +66,8 @@ export default function Expertise() {
     near.observe(v);
     return () => {
       cancelAnimationFrame(raf);
+      removeEventListener("touchend", retry);
+      removeEventListener("click", retry);
       near.disconnect();
       io.disconnect();
     };

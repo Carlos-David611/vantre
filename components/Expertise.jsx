@@ -28,7 +28,7 @@ export default function Expertise() {
     if (reduced) return void poster();
     let raf = 0;
     // iPhone in Risparmio energetico rifiuta l'avvio automatico anche da muto: al suo posto va
-    // marco-tanabe-saluto.webp, un'immagine animata fatta con gli stessi fotogrammi, che il telefono non blocca
+    // marco-tanabe-saluto-hd.webp, un'immagine animata fatta con gli stessi fotogrammi, che il telefono non blocca
     const play = () =>
       v.play().catch((err) => {
         if (err.name !== "NotAllowedError") return;
@@ -107,7 +107,7 @@ export default function Expertise() {
               <div className={still ? "ph still" : "ph"}>
                 {still ? (
                   // la stessa ripartenza lenta del video è già nei tempi dei fotogrammi
-                  <Image src="/immagini/marco-tanabe-saluto.webp" alt="Marco Tanabe saluta con la mano" fill unoptimized />
+                  <Image src="/immagini/marco-tanabe-saluto-hd.webp" alt="Marco Tanabe saluta con la mano" fill unoptimized />
                 ) : (
                   <video
                     ref={founder}
